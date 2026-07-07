@@ -1,8 +1,28 @@
+import sys
+import os
+
+PROJECT_ROOT = os.path.abspath(
+    os.path.join(
+        os.path.dirname(__file__),
+        "..",
+    )
+)
+
+sys.path.append(PROJECT_ROOT)
+
+from utils.hierarchy_filter import HierarchyFilter
+
+
 class EventMerger:
     """
     Merges consecutive windows containing
     the same detected event.
     """
+
+    def __init__(self, hierarchy_filter=False):
+
+        self.hierarchy_filter = hierarchy_filter
+        self.hierarchy = HierarchyFilter() if hierarchy_filter else None
 
     def merge(self, window_predictions):
 
@@ -54,5 +74,12 @@ class EventMerger:
                             "confidence": confidence,
                         }
                     )
+
+        # Apply hierarchy filtering if enabled
+        if self.hierarchy_filter and self.hierarchy:
+            merged_events = self.hierarchy.filter(
+                merged_events,
+                show_hierarchy=False,
+            )
 
         return merged_events
