@@ -1,0 +1,35 @@
+# Dataset
+Datasets/
+
+# Model checkpoints
+checkpoints/
+pretrained/
+
+# Outputs
+Outputs/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Large model files
+*.pth
+*.pt
+*.ckpt
+
+# Audio
+*.wav
+*.mp3
+*.flac
+
+# Archives
+*.zip
+*.tar
+*.gz
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
